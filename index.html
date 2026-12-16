@@ -209,6 +209,39 @@ blockquote{margin:0;font-family:var(--display);font-size:clamp(22px,6vw,30px);li
 .lgm i{font-style:normal;font-size:13px}
 .lgm.done{opacity:.6;border-color:var(--good)} .lgm.done i{color:var(--good)}
 .lgm.cur{border-color:var(--sun);background:#2a2a14;box-shadow:0 0 0 2px rgba(255,200,61,.35)}
+.lgtop{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--bg2);border:2px solid var(--line);border-radius:10px;padding:6px 10px;text-align:left}
+.lgtop b{font-family:var(--display);font-weight:400;font-size:17px;letter-spacing:.04em;text-transform:uppercase;display:block}
+.lgtop small{color:var(--muted);font-size:12px}
+.lgtop .hr{font-size:20px;color:#ff4d5e;letter-spacing:2px;white-space:nowrap}
+.lgtop .hr s{color:#55303a;text-decoration:none}
+.lgmap{position:relative;height:min(calc(100dvh - 200px),430px);min-height:150px;overflow-y:auto;overflow-x:hidden;border-radius:12px;border:2px solid var(--line);background:linear-gradient(#10331f,#14502e 60%,#1b6a3a);-webkit-overflow-scrolling:touch}
+.lgmi{position:relative;width:320px;margin:0 auto}
+.lgmi svg{position:absolute;inset:0}
+.lgmw{position:relative}
+.lgbn{position:absolute;left:50%;top:8px;transform:translateX(-50%);z-index:5;background:#ffc83d;color:#1a1400;font-family:var(--display);font-size:17px;letter-spacing:.03em;text-transform:uppercase;padding:5px 14px;border-radius:10px;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.5);animation:lgbn 3.4s forwards;pointer-events:none}
+.lgbn.bad{background:#c8374a;color:#fff}
+@keyframes lgbn{0%{opacity:0;transform:translate(-50%,-10px)}10%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
+.lgmk{position:absolute;width:0;height:0;z-index:4}
+.lgmk .c{position:absolute;left:-29px;top:-29px;width:58px;height:58px;border-radius:50%;background:#2a2a14;border:3px solid #ffc83d;box-shadow:0 0 0 4px rgba(255,200,61,.35),0 0 18px rgba(255,200,61,.7);display:flex;align-items:center;justify-content:center}
+.lgmk .you{position:absolute;left:-17px;top:-52px;width:34px;text-align:center;background:#ffc83d;color:#1a1400;font-family:var(--label);font-weight:700;font-size:11px;border-radius:6px;padding:1px 0}
+.lgn .st.pop{animation:lgpop .7s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes lgpop{0%{transform:scale(0)}100%{transform:scale(1)}}
+.lgn{position:absolute;width:0;height:0}
+.lgn .c{position:absolute;left:-23px;top:-23px;width:46px;height:46px;border-radius:50%;background:#1d2a3a;border:3px solid #5d6f86;display:flex;align-items:center;justify-content:center;opacity:.55}
+.lgn.done .c{opacity:1;border-color:#4be37a}
+.lgn.cur .c{opacity:1;width:58px;height:58px;left:-29px;top:-29px;border-color:#ffc83d;background:#2a2a14;box-shadow:0 0 0 4px rgba(255,200,61,.35),0 0 18px rgba(255,200,61,.7);animation:lgpu 1.2s ease-in-out infinite}
+@keyframes lgpu{50%{transform:scale(1.07)}}
+.lgn .nm{position:absolute;top:-8px;font-size:12px;font-weight:700;line-height:1.1;white-space:nowrap;text-shadow:0 1px 3px #000;color:#e8f3ec;opacity:.75}
+.lgn.cur .nm,.lgn.done .nm{opacity:1}
+.lgn .nm small{display:block;font-weight:400;font-size:10px;color:#b7d3c0}
+.lgn.l .nm{right:36px;text-align:right}.lgn.r .nm{left:36px}
+.lgn.cur.l .nm{right:42px}.lgn.cur.r .nm{left:42px}
+.lgn .st{position:absolute;left:-24px;top:24px;width:48px;text-align:center;font-size:12px;line-height:1;letter-spacing:-1px;white-space:nowrap;color:#ffd23d;text-shadow:0 1px 2px #000}
+.lgn .st s{color:#3b5a46;text-decoration:none}
+.lgn.cur .st{top:32px}
+.lgn .ok{position:absolute;left:11px;top:-26px;width:20px;height:20px;border-radius:50%;background:#2fbf63;color:#fff;font-size:13px;line-height:20px;text-align:center;font-weight:700;border:2px solid #0d2a18}
+.lgn .you{position:absolute;left:-17px;top:30px;width:34px;text-align:center;background:#ffc83d;color:#1a1400;font-family:var(--label);font-weight:700;font-size:11px;border-radius:6px;padding:1px 0}
+.lgn .tr{position:absolute;left:-26px;top:-30px;font-size:44px;line-height:1;filter:drop-shadow(0 2px 4px #000)}
 .fbk{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;text-align:left;-webkit-overflow-scrolling:touch}
 .fcol{flex:0 0 72%;max-width:250px;scroll-snap-align:start;display:grid;gap:6px;align-content:start}
 .fcol h4{margin:0;font-family:var(--label);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
@@ -698,6 +731,37 @@ document.addEventListener('DOMContentLoaded',()=>{
  body[data-scr="play"] #play .hud .pill b{margin:calc(var(--u)*.7) 0 0;font-family:var(--display);font-weight:400;font-size:calc(var(--u)*5.4);letter-spacing:.02em;line-height:1;color:#fff}
  body[data-scr="play"] #play .hud .pill:last-child,body[data-scr="play"] #play .hud .pill:last-child b{color:#ffc83d}
  body[data-scr="play"] #play.lgb .hud{display:none}
+}
+
+/* Tienda y Pase compactos en horizontal */
+@media (orientation:landscape){
+:is(body[data-scr=shop],body[data-scr=pass]) .wrap{display:block!important;padding:0!important;max-width:none!important}
+:is(body[data-scr=shop],body[data-scr=pass]) .screen:not([hidden]){display:grid!important;height:100dvh!important;box-sizing:border-box;padding:8px 14px 8px 66px!important;margin:0!important;max-width:none!important;overflow:hidden!important;gap:8px!important;align-content:start}
+:is(body[data-scr=shop],body[data-scr=pass]) .screen .bar-top{grid-column:1/-1;display:flex!important;gap:14px;align-items:center;justify-content:flex-start!important;margin:0!important;height:34px}
+:is(body[data-scr=shop],body[data-scr=pass]) .bar-top .ghost{padding:6px 12px!important;font-size:12px!important;width:auto!important}
+:is(body[data-scr=shop],body[data-scr=pass]) .bar-top h2{font-size:24px!important;margin:0!important}
+:is(body[data-scr=shop],body[data-scr=pass]) #shop:not([hidden]){grid-template-columns:120px minmax(0,1fr);grid-template-rows:34px minmax(0,1fr)}
+:is(body[data-scr=shop],body[data-scr=pass]) #shop .tabbar{display:block!important;overflow-y:auto!important;min-height:0;margin:0!important}
+:is(body[data-scr=shop],body[data-scr=pass]) #shop .tarrow{display:none!important}
+:is(body[data-scr=shop],body[data-scr=pass]) #shop #tabs{display:flex!important;flex-direction:column!important;gap:5px!important;overflow:visible!important;mask:none!important;-webkit-mask:none!important;padding:0!important}
+:is(body[data-scr=shop],body[data-scr=pass]) #shop .tab{padding:7px 8px!important;font-size:12px!important;width:100%!important;flex:none!important}
+:is(body[data-scr=shop],body[data-scr=pass]) #shop #items{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(104px,1fr))!important;gap:8px!important;overflow-y:auto!important;min-height:0;align-content:start;grid-auto-rows:max-content!important;margin:0!important;padding:0!important}
+:is(body[data-scr=shop],body[data-scr=pass]) #shop .item{height:max-content!important;overflow:visible!important}
+:is(body[data-scr=shop],body[data-scr=pass]) #shop .item{padding:6px!important;gap:4px!important;min-height:0!important}
+:is(body[data-scr=shop],body[data-scr=pass]) #shop .item canvas{height:82px!important;width:100%!important;object-fit:contain}
+:is(body[data-scr=shop],body[data-scr=pass]) #shop .item h3{font-size:12px!important;margin:0!important}
+:is(body[data-scr=shop],body[data-scr=pass]) #shop .item .btn{padding:6px!important;font-size:11px!important}
+:is(body[data-scr=shop],body[data-scr=pass]) #pass:not([hidden]){grid-template-columns:minmax(0,1fr);grid-template-rows:34px auto minmax(0,1fr)}
+:is(body[data-scr=shop],body[data-scr=pass]) #pass .passhead{padding:10px 14px!important;margin:0!important}
+:is(body[data-scr=shop],body[data-scr=pass]) #pass #plist{display:flex!important;flex-direction:row!important;overflow-x:auto!important;overflow-y:hidden!important;gap:10px!important;align-items:stretch}
+:is(body[data-scr=shop],body[data-scr=pass]) #pass .prow{flex:0 0 152px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:space-between;text-align:center;padding:10px!important;margin:0!important;gap:6px!important}
+:is(body[data-scr=shop],body[data-scr=pass]) #pass .prow canvas{width:74px!important;height:74px!important;object-fit:contain}
+:is(body[data-scr=shop],body[data-scr=pass]) #pass .prow h3{font-size:14px!important}
+:is(body[data-scr=shop],body[data-scr=pass]) #pass .prow p{display:none}
+:is(body[data-scr=shop],body[data-scr=pass]) #pass .prow .btn{padding:7px 14px!important;font-size:12px!important}
+:is(body[data-scr=shop],body[data-scr=pass]) .wrap>.lvl,:is(body[data-scr=shop],body[data-scr=pass]) .top .brand,:is(body[data-scr=shop],body[data-scr=pass]) #snd,:is(body[data-scr=shop],body[data-scr=pass]) #exitApp{display:none!important}
+:is(body[data-scr=shop],body[data-scr=pass]) .top .coins{position:fixed!important;top:8px!important;right:max(14px,env(safe-area-inset-right,0px))!important;left:auto!important;bottom:auto!important;width:max-content!important;margin:0!important;z-index:30}
+:is(body[data-scr=shop],body[data-scr=pass]) .screen:not([hidden]){padding-left:max(66px,calc(env(safe-area-inset-left,0px) + 66px))!important}
 }
 </style>
 </head>
@@ -3150,7 +3214,12 @@ function showResult(){
 const clubName=id=>byId('kit',id).name;
 const clubTag=id=>clubName(id).split(' ')[0].toUpperCase();
 /* dificultad: cantidad de opciones al atajar, premio de la copa (modo por monedas) y ayuda (chance de que el rival tire donde elegiste) */
-const LIGA_D={facil:{name:'Fácil',n:2,prize:2500,help:.55},dificil:{name:'Difícil',n:3,prize:5000,help:.55},elite:{name:'Modo Élite',n:4,prize:10000,help:.3}};
+const HEART_PRICE=5000,HEART_WAIT=10*60*1000,ADS_HEARTS=false;let ligaTick=0;
+function ligaSnap(){return {money:LG.money,dk:Object.keys(LIGA_D).find(k=>LIGA_D[k]===LG.d)||'facil',order:LG.order,i:LG.i,pts:LG.pts,coins:LG.coins,goals:LG.goals,lives:LG.lives,stars:LG.stars,wait:LG.wait||0}}
+function ligaSave(){if(LG&&!LG.online){S.sv.liga=ligaSnap();save()}}
+function ligaRefill(){if(LG&&LG.lives<=0&&LG.wait&&Date.now()>=LG.wait){LG.lives=3;LG.wait=0;ligaSave()}}
+function fmtT(ms){const t=Math.max(0,Math.ceil(ms/1000));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
+const LIGA_D={facil:{name:'Fácil',n:2,prize:10000,help:.55},dificil:{name:'Difícil',n:3,prize:25000,help:.55},elite:{name:'Modo Élite',n:4,prize:50000,help:.3}};
 let LG=null,ligaRaf=0;
 const flagOf=id=>{const k=byId('kit',id);return k.flag||[k.shirt,k.alt||k.shorts]};
 /* escudo = colores de la bandera del club en tres franjas */
@@ -3164,17 +3233,20 @@ function ligaStop(){cancelAnimationFrame(ligaRaf);ligaRaf=0}
 function ligaOpen(){LG=null;ligaView(S.sv.liga?'resume':'choose')}
 function ligaBegin(money,dk){
   const ids=KITS.map(k=>k.id).filter(id=>id!==S.eq.kit);
-  LG={money,d:LIGA_D[dk],order:shuffle(ids),i:0,pts:0,coins:0,goals:0,last:null};
+  LG={money,d:LIGA_D[dk],order:shuffle(ids),i:0,pts:0,coins:0,goals:0,last:null,lives:3,stars:[]};
   ligaView('bracket');
 }
 function ligaView(v,mn){
   show('liga');
+  if(v==='versus')v='bracket';
+  clearInterval(ligaTick);
+  if(LG&&v!=='win'&&v!=='resume'&&v!=='choose'&&v!=='diff'){ligaRefill();if(LG.lives<=0)v='lose'}
   const b=$('#ligaBox'),me=S.eq.kit,n=LG?LG.order.length:19;
   const go=(id,fn)=>{const e=$('#'+id);if(e)e.onclick=fn};
   if(v==='resume'){
     const s=S.sv.liga;
     b.innerHTML='<h2 class="lgh">Liga guardada</h2><p class="lgsub">Tenés una liga a medias: fecha '+(s.i+1)+' de '+s.order.length+(s.money?' · por monedas':' · modo común')+'.</p><div class="actions"><button class="btn gold" id="lgCont">Continuar</button><button class="btn alt" id="lgNew">Nuevo</button></div><div class="actions"><button class="ghost" id="lgHome">Menú</button></div>';
-    go('lgCont',()=>{LG={money:s.money,d:LIGA_D[s.dk]||LIGA_D.facil,order:s.order,i:s.i,pts:s.pts,coins:s.coins,goals:s.goals,last:null};ligaView('bracket')});
+    go('lgCont',()=>{LG={money:s.money,d:LIGA_D[s.dk]||LIGA_D.facil,order:s.order,i:s.i,pts:s.pts,coins:s.coins,goals:s.goals,last:null,lives:s.lives==null?3:s.lives,stars:s.stars||[],wait:s.wait||0};ligaView('bracket')});
     go('lgNew',()=>{S.sv.liga=null;save();ligaView('choose')});go('lgHome',()=>show('home'));
   }else if(v==='choose'){
     b.innerHTML='<h2 class="lgh">Liga Penalitis</h2>'
@@ -3190,17 +3262,48 @@ function ligaView(v,mn){
      +'<div class="actions"><button class="btn alt" id="lgBack">Volver</button></div>';
     Object.keys(LIGA_D).forEach(k=>go('lgd_'+k,()=>ligaBegin(mn,k)));go('lgBack',()=>ligaView('choose'));
   }else if(v==='bracket'){
-    const cell=(id,k)=>{const st=k<LG.i?'done':k===LG.i?'cur':'';return '<div class="lgm '+st+'"><span class="n">'+(k+1)+'</span>'+shd(id,22)+'<b>'+clubName(id)+'</b><i>'+(k<LG.i?'✔':k===n-1?'🏆':'')+'</i></div>'};
-    const half=Math.ceil(n/2),L1=LG.order.slice(0,half).map((id,k)=>cell(id,k)).join(''),R1=LG.order.slice(half).map((id,k)=>cell(id,k+half)).join('');
-    b.innerHTML='<h2 class="lgh">Cuadro de la liga</h2>'
-     +'<div class="lgme">'+shd(me,34)+'<div><b>'+clubName(me)+'</b><small>Tu club · '+(n+1)+' equipos en la liga</small></div></div>'
-     +'<div class="lgbr"><div class="lgcol"><h4>Fechas 1 a '+half+'</h4>'+L1+'</div><div class="lgcol"><h4>Fechas '+(half+1)+' a '+n+'</h4>'+R1+'</div></div>'
-     +'<p class="lgsub">'+(LG.money?LG.d.name+' · Por monedas: la copa vale '+LG.d.prize+' monedas.':LG.d.name+' · Modo común: ganás monedas y puntos por cada gol.')+'</p>'
-     +'<div class="actions"><button class="btn gold" id="lgNext">'+(LG.i?'Seguir':'¡Empezar!')+'</button><button class="btn alt" id="lgHome">Abandonar</button></div>';
-    go('lgNext',()=>ligaView('versus'));go('lgHome',ligaLeave);
+    const ST=62,XS=(k)=>160+92*Math.sin(k*1.25+.4),H=(n+1)*ST+90,YS=(k)=>H-45-k*ST;
+    let d='M'+XS(0).toFixed(1)+' '+YS(0).toFixed(1);
+    for(let k=1;k<=n;k++){const x0=XS(k-1),y0=YS(k-1),x1=XS(k),y1=YS(k),my=(y0+y1)/2;d+=' C'+x0.toFixed(1)+' '+my.toFixed(1)+' '+x1.toFixed(1)+' '+my.toFixed(1)+' '+x1.toFixed(1)+' '+y1.toFixed(1)}
+    const dn=LG.i>0?(()=>{let t='M'+XS(0).toFixed(1)+' '+YS(0).toFixed(1);for(let k=1;k<=LG.i;k++){const x0=XS(k-1),y0=YS(k-1),x1=XS(k),y1=YS(k),my=(y0+y1)/2;t+=' C'+x0.toFixed(1)+' '+my.toFixed(1)+' '+x1.toFixed(1)+' '+my.toFixed(1)+' '+x1.toFixed(1)+' '+y1.toFixed(1)}return t})():'';
+    let nodes='';
+    LG.order.forEach((id,k)=>{
+      const an=LG.anim,st=k<LG.i?'done':k===LG.i?(an?'':'cur'):'',x=XS(k),y=YS(k),side=x<160?'r':'l',sr=LG.stars[k]||0;
+      nodes+='<div class="lgn '+st+' '+side+'" style="left:'+x.toFixed(1)+'px;top:'+y.toFixed(1)+'px"><div class="c">'+shd(id,k===LG.i?30:24)+'</div>'
+       +(k===LG.i&&!an?'<div class="you">Vos</div>':'')+(k<LG.i?'<div class="ok">✓</div>':'')
+       +'<div class="nm">'+clubName(id)+'<small>Fecha '+(k+1)+'</small></div>'
+       +(k<LG.i?'<div class="st'+(an&&k===an.from?' pop':'')+'">'+'★'.repeat(sr)+'<s>'+'★'.repeat(3-sr)+'</s></div>':'')+'</div>';
+    });
+    nodes+='<div class="lgn '+(LG.i>=n?'cur':'')+'" style="left:'+XS(n).toFixed(1)+'px;top:'+YS(n).toFixed(1)+'px"><div class="tr">🏆</div></div>';
+    const l0=LG.last;LG.last=null;
+    const bn=l0?(l0.won?'<div class="lgbn">¡Ganaste '+l0.sc+'! '+'★'.repeat(l0.st)+'</div>':'<div class="lgbn bad">Perdiste '+l0.sc+' · te quedan '+LG.lives+' ♥</div>'):'';
+    const tot=LG.stars.reduce((a,b)=>a+(b||0),0),hr='♥'.repeat(Math.max(0,LG.lives))+'<s>'+'♥'.repeat(Math.max(0,3-LG.lives))+'</s>';
+    b.innerHTML='<div class="lgtop"><div>'+'<b>'+clubName(me)+'</b><small>Fecha '+(LG.i+1)+' de '+n+' · ★ '+tot+'/'+(n*3)+'</small></div>'+shd(me,28)+'<div class="hr">'+hr+'</div></div>'
+     +'<div class="lgmw">'+bn+'<div class="lgmap" id="lgMap"><div class="lgmi" style="height:'+H+'px"><svg width="320" height="'+H+'" viewBox="0 0 320 '+H+'"><path d="'+d+'" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="12" stroke-linecap="round"/><path d="'+d+'" fill="none" data-full="1" stroke="#c9b27a" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 12"/>'+(dn?'<path d="'+dn+'" fill="none" stroke="#4be37a" stroke-width="7" stroke-linecap="round"/>':'')+'</svg>'+nodes+(LG.anim?'<div class="lgmk" id="lgMk" style="left:'+XS(LG.anim.from).toFixed(1)+'px;top:'+YS(LG.anim.from).toFixed(1)+'px"><div class="c">'+shd(me,30)+'</div><div class="you">Vos</div></div>':'')+'</div></div></div>'
+     +'<p class="lgsub">'+(LG.money?LG.d.name+' · Copa: '+LG.d.prize+' monedas.':LG.d.name+' · Modo común')+' · ★ por ganar, por +2 goles y por no recibir goles.</p>'
+     +'<div class="actions"><button class="btn gold" id="lgNext"'+(LG.anim?' disabled style="opacity:.5"':'')+'>'+(LG.i?'¡A jugar!':'¡Empezar!')+'</button><button class="btn alt" id="lgHome">Abandonar</button></div>';
+    const mp=$('#lgMap');if(mp)mp.scrollTop=Math.max(0,YS(LG.i)-mp.clientHeight/2);
+    go('lgNext',ligaStartMatch);go('lgHome',ligaLeave);
+    if(LG.anim){
+      const an=LG.anim;LG.anim=null;
+      const pa=mp.querySelector('path[data-full]'),mk=$('#lgMk'),btn=$('#lgNext');
+      const lenTo=k=>{if(!k)return 0;let t='M'+XS(0).toFixed(1)+' '+YS(0).toFixed(1);for(let j=1;j<=k;j++){const x0=XS(j-1),y0=YS(j-1),x1=XS(j),y1=YS(j),my=(y0+y1)/2;t+=' C'+x0.toFixed(1)+' '+my.toFixed(1)+' '+x1.toFixed(1)+' '+my.toFixed(1)+' '+x1.toFixed(1)+' '+y1.toFixed(1)}const q=document.createElementNS('http://www.w3.org/2000/svg','path');q.setAttribute('d',t);return q.getTotalLength()};
+      const L0=lenTo(an.from),L1=lenTo(LG.i),T0=performance.now()+900,DUR=1500;
+      mp.scrollTop=Math.max(0,YS(an.from)-mp.clientHeight/2);
+      const step=now=>{
+        if(!mk.isConnected)return;
+        const t=Math.min(1,Math.max(0,(now-T0)/DUR)),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+        const pt=pa.getPointAtLength(L0+(L1-L0)*e),hop=t>0&&t<1?Math.abs(Math.sin(t*Math.PI*5))*9:0;
+        mk.style.left=pt.x+'px';mk.style.top=(pt.y-hop)+'px';
+        mp.scrollTop=Math.max(0,pt.y-mp.clientHeight/2);
+        if(t<1)requestAnimationFrame(step);
+        else{const cn=mp.querySelectorAll('.lgn')[LG.i];if(cn){cn.classList.add('cur');if(!cn.querySelector('.you'))cn.insertAdjacentHTML('beforeend','<div class="you">Vos</div>')}mk.remove();btn.disabled=false;btn.style.opacity='';sOk()}
+      };
+      requestAnimationFrame(step);
+    }
   }else if(v==='versus'){
     const rid=LG.order[LG.i],l=LG.last,final=LG.i===n-1;
-    b.innerHTML=(l&&l.won?'<div class="up-banner">¡Ganaste '+l.sc+' a '+clubName(l.rid)+'!</div>':'')
+    b.innerHTML=(l&&l.won?'<div class="up-banner">¡Ganaste '+l.sc+' a '+clubName(l.rid)+'! '+'★'.repeat(l.st)+'</div>':l&&!l.won?'<div class="up-banner" style="background:#5a1f28">Perdiste '+l.sc+'. Te quedan '+LG.lives+' vida'+(LG.lives===1?'':'s')+', ¡revancha!</div>':'')
      +'<div class="lgfecha">Fecha '+(LG.i+1)+' de '+n+(final?' · ¡LA FINAL!':'')+'</div>'
      +'<div class="lgvs"><div class="lgt">'+shd(me,70)+'<b>'+clubName(me)+'</b></div><div class="vs">VS</div><div class="lgt">'+shd(rid,70)+'<b>'+clubName(rid)+'</b></div></div>'
      +'<p class="lgsub">'+(LG.money?(n-LG.i===1?'Te queda 1 partido':'Te quedan '+(n-LG.i)+' partidos')+' para la copa de '+LG.d.prize+' monedas.':'Llevás '+LG.coins+' monedas y '+LG.pts+' puntos en esta liga.')+'</p>'
@@ -3209,16 +3312,33 @@ function ligaView(v,mn){
     LG.last=null;
     go('lgPlay',ligaStartMatch);go('lgBr',()=>ligaView('bracket'));go('lgHome',ligaLeave);
   }else{
-    const win=v==='win',l=LG.last;S.sv.liga=null;save();
-    b.innerHTML='<h2 class="lgh '+(win?'win':'lose')+'">'+(win?'¡Campeón de la Copa Liga!':'Quedaste eliminado')+'</h2>'
-     +'<p class="lgsub">'+(win?'Le ganaste a los '+n+' clubes y levantaste la copa.':'Perdiste '+l.sc+' con '+clubName(l.rid)+' en la fecha '+(LG.i+1)+' de '+n+'. Tenés que jugar la liga de nuevo.')+'</p>'
+    const win=v==='win',l=LG.last;
+    if(!win){
+      if(!LG.wait){LG.wait=Date.now()+HEART_WAIT;ligaSave()}
+      const can=S.coins>=HEART_PRICE;
+      b.innerHTML='<h2 class="lgh lose">Te quedaste sin corazones</h2>'
+       +'<p class="lgsub">'+(l?'Perdiste '+l.sc+' con '+clubName(l.rid)+'. ':'')+'Tu progreso está guardado: seguís en la fecha '+(LG.i+1)+' de '+n+' con '+LG.stars.reduce((a,b)=>a+(b||0),0)+' ★.</p>'
+       +'<div class="lgtop" style="justify-content:center"><div class="hr"><s>♥♥♥</s></div><div><b>Se restablecen en</b><small id="lgTm" style="font-size:22px;color:#ffc83d;font-weight:700">'+fmtT(LG.wait-Date.now())+'</small></div></div>'
+       +'<div class="actions"><button class="btn gold" id="lgBuy"'+(can?'':' style="opacity:.55"')+'>Comprar corazón · '+HEART_PRICE+' monedas</button>'+(ADS_HEARTS?'<button class="btn" id="lgAd">▶ Ver anuncio · +1 corazón</button>':'')+'</div>'
+       +'<p class="lgsub">Tenés '+S.coins+' monedas.</p>'
+       +'<div class="actions"><button class="btn alt" id="lgHome">Salir y esperar</button><button class="ghost" id="lgGiveUp">Empezar liga nueva</button></div>';
+      go('lgBuy',()=>{if(S.coins<HEART_PRICE){toast('Te faltan '+(HEART_PRICE-S.coins)+' monedas');return}S.coins-=HEART_PRICE;LG.lives=1;LG.wait=0;ligaSave();refreshTop();ligaView('versus')});
+      go('lgAd',()=>{/* acá va el anuncio recompensado cuando publiques: al terminar, LG.lives=1;LG.wait=0;ligaSave();ligaView('versus') */});
+      go('lgHome',()=>{LG=null;show('home')});
+      go('lgGiveUp',()=>askDlg('¿Empezar de nuevo?','Perdés el progreso de esta liga.','Sí','No',()=>{LG=null;S.sv.liga=null;save();ligaOpen()},()=>{},true));
+      ligaTick=setInterval(()=>{const t=$('#lgTm');if(!t||!LG||$('#liga').hidden){clearInterval(ligaTick);return}const ms=LG.wait-Date.now();if(ms<=0){clearInterval(ligaTick);ligaView('bracket')}else t.textContent=fmtT(ms)},500);
+      return;
+    }
+    S.sv.liga=null;save();
+    b.innerHTML='<h2 class="lgh win">¡Campeón de la Copa Liga!</h2>'
+     +'<p class="lgsub">Le ganaste a los '+n+' clubes y levantaste la copa.</p>'
      +'<canvas id="ligaCv"></canvas>'
-     +'<div class="rows">'+(win&&LG.money?'<div class="row"><span>Premio de la copa</span><b>+'+LG.d.prize+' monedas</b></div>':'')
+     +'<div class="rows">'+(LG.money?'<div class="row"><span>Premio de la copa</span><b>+'+LG.d.prize+' monedas</b></div>':'')
      +(!LG.money?'<div class="row"><span>Monedas ganadas</span><b>'+LG.coins+'</b></div><div class="row"><span>Puntos</span><b>'+LG.pts+'</b></div>':'')
-     +'<div class="row"><span>Goles en la liga</span><b>'+LG.goals+'</b></div><div class="row"><span>Copa Liga (ganadas)</span><b>'+(S.best.liga||0)+'</b></div></div>'
-     +'<div class="actions"><button class="btn" id="lgAgain">'+(win?'Jugar otra liga':'Intentar de nuevo')+'</button><button class="btn gold" id="lgShop">Tienda</button><button class="btn alt" id="lgHome">Menú</button></div>';
+     +'<div class="row"><span>Estrellas</span><b>'+LG.stars.reduce((a,b)=>a+(b||0),0)+'/'+(n*3)+'</b></div><div class="row"><span>Goles en la liga</span><b>'+LG.goals+'</b></div><div class="row"><span>Copa Liga (ganadas)</span><b>'+(S.best.liga||0)+'</b></div></div>'
+     +'<div class="actions"><button class="btn" id="lgAgain">Jugar otra liga</button><button class="btn gold" id="lgShop">Tienda</button><button class="btn alt" id="lgHome">Menú</button></div>';
     go('lgAgain',ligaOpen);go('lgShop',()=>show('shop'));go('lgHome',()=>show('home'));
-    ligaScene(win);
+    ligaScene(true);
   }
 }
 /* ---- partido ---- */
@@ -3307,8 +3427,15 @@ function ligaEndMatch(){
   if(!LG.money){give(G.score,G.coins);LG.pts+=G.score;LG.coins+=G.coins}
   LG.goals+=G.goals;save();
   LG.last={won,rid,sc};
-  if(!won){ligaView('lose');return}
-  LG.i++;
+  if(!won){
+    LG.lives--;LG.last.st=0;
+    if(LG.lives<=0)LG.wait=Date.now()+HEART_WAIT;
+    ligaSave();
+    ligaView(LG.lives<=0?'lose':'versus');return;
+  }
+  const df=G.sc.me-G.sc.riv,st=1+(df>=2?1:0)+(G.sc.riv===0?1:0);
+  LG.last.st=st;LG.stars[LG.i]=Math.max(LG.stars[LG.i]||0,st);
+  LG.anim={from:LG.i};LG.i++;if(LG.i<LG.order.length)ligaSave();
   if(LG.i>=LG.order.length){
     if(LG.money){give(0,LG.d.prize);LG.coins+=LG.d.prize}
     S.best.liga=(S.best.liga||0)+1;save();
@@ -4165,8 +4292,7 @@ function quitPlay(){
 }
 function ligaLeave(){
   if(!LG||LG.online){LG=null;show('home');return}
-  const snap={money:LG.money,dk:Object.keys(LIGA_D).find(k=>LIGA_D[k]===LG.d)||'facil',order:LG.order,i:LG.i,pts:LG.pts,coins:LG.coins,goals:LG.goals};
-  askDlg('¿Guardar progreso?','Tu liga queda guardada: seguís en la fecha '+(LG.i+1)+' de '+LG.order.length+'.','Sí','No',()=>{S.sv.liga=snap;save();LG=null;show('home')},()=>{S.sv.liga=null;save();LG=null;show('home')},true);
+  ligaSave();LG=null;show('home');toast('Progreso guardado');
 }
 
 /* ---------- MODO PARTIDO 5 vs 5: vista lateral, joystick + tiro / pase / robar ---------- */
