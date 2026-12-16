@@ -2409,6 +2409,7 @@ function startGame(mode,rs){
   last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
 }
 function nextKick(){
+  if(G)G.roll=false;
   const g=G.goal;G.kick++;
   Object.assign(G,{phase:'aim',rt:0,t:0,cT:0,curve:0,outcome:null,kz:null,fall:0,fs:Math.random()<.5?-1:1,tx:0,ty:0,trail:[],kp:0,rb:null,fx:null,style:pick(['breath','pasito','both'])});
   G.tl=timeline();G.run=G.tl.A+G.tl.B+G.tl.C+G.tl.D+G.tl.W+G.tl.E;
@@ -2442,12 +2443,19 @@ function keeperTouches(g,kz,px,py,ang){
   const dx=px-kz.x,dy=py-kz.y,s=clamp(dx*ux+dy*uy,-54*sk,54*sk);
   return Math.hypot(dx-ux*s,dy-uy*s)<=hr;
 }
+/* tiro rasante: si apuntás al césped entre los palos, la pelota va rodando y entra al arco */
+function lowShot(){
+  const g=G.goal;
+  G.roll=G.tx>g.x+5&&G.tx<g.x+g.w-5&&G.ty>=g.y+g.h-12;
+  if(G.roll)G.ty=g.y+g.h-6;
+}
 function launch(){
   if(G.net)return netLaunch();
+  lowShot();
   const g=G.goal,L=Math.min(lvl(),14);
   const inX=G.tx>g.x+5&&G.tx<g.x+g.w-5,inY=G.ty>g.y+5&&G.ty<g.y+g.h-3,inside=inX&&inY;
   const wood=!inside&&G.tx>g.x-9&&G.tx<g.x+g.w+9&&G.ty>g.y-9&&G.ty<g.y+g.h;
-  G.A=18+(g.y+g.h-G.ty)*1.5;
+  G.A=G.roll?6:18+(g.y+g.h-G.ty)*1.5;
   let out=null;
   if(!g.pen){
     G.tW=(G.sy-340)/(G.sy-G.ty);
@@ -2478,7 +2486,7 @@ function ballAt(t){
     const cxc=(G.sx+G.tx)/2+G.curve*120*(1+.12*upv('curve'));
     x=(1-t)*(1-t)*G.sx+2*(1-t)*t*cxc+t*t*G.tx;
     y=lerp(G.sy,G.ty,t)-G.A*Math.sin(Math.PI*t);
-  }else{x=lerp(G.sx,G.tx,t);y=lerp(G.sy,G.ty,t)-14*Math.sin(Math.PI*t)}
+  }else{x=lerp(G.sx,G.tx,t);y=lerp(G.sy,G.ty,t)-(G.roll?3*Math.abs(Math.sin(Math.PI*3*t))*(1-t):14*Math.sin(Math.PI*t))}
   return{x,y,r:lerp(g.pen?14:12,g.pen?6:5,t)};
 }
 function finishShot(){
@@ -2643,7 +2651,7 @@ function draw(){
   const kit=(G.mode==='liga'&&G.turn==='riv')?G.rkit:myKit(),ball=byId('ball',S.eq.ball);
   let b={x:G.sx,y:G.sy,r:g.pen?14:12},gy=G.sy+b.r*.9,hg=0,spin=.5;
   if(G.rb){b=rbBall();gy=b.gy;hg=b.h;spin=G.time*12}
-  else if(G.phase==='shot'||G.phase==='result'){b=ballAt(Math.min(G.t,1));gy=lerp(G.sy,G.ty,Math.min(G.t,1))+b.r*.9;spin=G.time*12}
+  else if(G.phase==='shot'||G.phase==='result'){b=ballAt(Math.min(G.t,1));gy=lerp(G.sy,G.ty,Math.min(G.t,1))+b.r*.9;spin=G.roll?Math.min(G.t,1)*30:G.time*12}
   const drawBallNow=()=>{
     c.fillStyle='rgba(0,0,0,'+(.28*(1-clamp(hg/140,0,.7))).toFixed(3)+')';c.beginPath();c.ellipse(b.x,gy,b.r*1.05,b.r*.32,0,0,7);c.fill();
     drawTrail(c,G.trail,S.eq.trail,G.time);
@@ -3231,6 +3239,7 @@ function netStartMatch(){
   last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
 }
 function netLaunch(){
+  lowShot();
   const g=G.goal;
   const inX=G.tx>g.x+5&&G.tx<g.x+g.w-5,inY=G.ty>g.y+5&&G.ty<g.y+g.h-3,inside=inX&&inY;
   const wood=!inside&&G.tx>g.x-9&&G.tx<g.x+g.w+9&&G.ty>g.y-9&&G.ty<g.y+g.h;
@@ -3243,7 +3252,7 @@ function netOnShot(m){
   if(!G||!G.net||G.turn!=='riv'||G.phase!=='aim'){if(NET)NET.pend=m;return}
   const g=G.goal;
   G.opts=[.17,.5,.83].map(f=>({x:g.x+f*g.w+rnd(-7,7),y:g.y+g.h*rnd(.32,.7)}));
-  G.tx=m.tx;G.ty=m.ty;G.inside=m.inside;G.wood=m.wood;G.ang=m.ang;
+  G.tx=m.tx;G.ty=m.ty;G.roll=m.inside&&m.ty>=g.y+g.h-7;G.inside=m.inside;G.wood=m.wood;G.ang=m.ang;
   let bi=0,bd=1e9;G.opts.forEach((o,i)=>{const d=Math.hypot(o.x-G.tx,o.y-G.ty);if(d<bd){bd=d;bi=i}});G.correct=bi;
   G.pick=-1;G.phase='runup';G.rt=0;G.t=0;G.dur=.62;whistle(false);setHint();
 }
