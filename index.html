@@ -764,6 +764,45 @@ document.addEventListener('DOMContentLoaded',()=>{
 :is(body[data-scr=shop],body[data-scr=pass]) .screen:not([hidden]){padding-left:max(66px,calc(env(safe-area-inset-left,0px) + 66px))!important}
 }
 </style>
+<style id="liga3d">
+/* Menús Liga Fulbo en 3D, a juego con el inicio */
+#fulboBox,#mSetup .mbox{background:linear-gradient(160deg,#1d4a85,#122b52 55%,#0d1e3a);border:0;border-radius:20px;box-shadow:inset 0 2px 0 rgba(255,255,255,.22),0 7px 0 #07142a,0 18px 30px rgba(0,0,0,.45)}
+#fulboBox .lgh,#mSetup .mbox h2{color:#ffc83d;text-shadow:0 3px 0 #07142a}
+/* Tarjetas de modo */
+#fulboBox .lgopt{--c1:#ffd35a;--c2:#c98a0c;--edge:#7d5304;position:relative;overflow:hidden;align-content:end;min-height:132px;padding:52px 16px 14px;color:#fff;border-radius:18px;background:radial-gradient(130% 80% at 20% 0,rgba(255,255,255,.3),transparent 60%),linear-gradient(165deg,var(--c1),var(--c2));box-shadow:inset 0 2px 0 rgba(255,255,255,.4),inset 0 -3px 8px rgba(0,0,0,.2),0 7px 0 var(--edge),0 14px 20px rgba(0,0,0,.4);margin-bottom:7px;transition:transform .1s,box-shadow .1s}
+#fulboBox .lgopt b{font-size:26px;text-shadow:0 3px 0 rgba(0,0,0,.35)}
+#fulboBox .lgopt span{text-shadow:0 1px 2px rgba(0,0,0,.55)}
+#fulboBox .lgopt em{color:#fff3b0}
+#fulboBox .lgopt::after{content:"🏆";position:absolute;top:4px;right:12px;font-size:52px;line-height:1.1;transform:rotate(8deg);filter:drop-shadow(0 7px 4px rgba(0,0,0,.45))}
+#fulboBox #fbNew{--c1:#d99a1e;--c2:#8a5708;--edge:#4f3103}
+#fulboBox #fbCont.lgopt{--c1:#2f8f5c;--c2:#14482f;--edge:#0a2a1b}
+#fulboBox #fbCont.lgopt::after{content:"▶️"}
+#fulboBox #fbFr{--c1:#2f8f5c;--c2:#14482f;--edge:#0a2a1b}
+#fulboBox #fbFr::after{content:"⚽"}
+#fulboBox #fbOn{--c1:#7a3fc0;--c2:#3c1a6e;--edge:#220d42}
+#fulboBox #fbOn::after{content:"🌐"}
+#fulboBox .lgopt:active{transform:translateY(5px);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 2px 0 var(--edge)}
+/* Selectores y botones */
+#fulboBox .mseg button,#mSetup .mseg button,#mSetup .mopp button{border:0;border-radius:13px;color:#dce9fa;background:linear-gradient(#2b4f80,#172f55);box-shadow:inset 0 2px 0 rgba(255,255,255,.18),0 5px 0 #081730;margin-bottom:5px}
+#fulboBox .mseg button.on,#mSetup .mseg button.on{color:#08182f;background:linear-gradient(#a9d4ff,#5b98d6);box-shadow:inset 0 2px 0 rgba(255,255,255,.65),0 5px 0 #2c5785}
+#fulboBox .btn,#mSetup .btn{border:0;border-radius:14px;margin-bottom:6px}
+#fulboBox .btn.gold,#mSetup .btn.gold{color:#1a1400;background:linear-gradient(#ffe175,#ffbd1f);box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 6px 0 #a8780a}
+#fulboBox .btn.alt,#mSetup .btn.alt{color:#fff;background:linear-gradient(#2b4a7a,#152a4f);box-shadow:inset 0 2px 0 rgba(255,255,255,.2),0 6px 0 #040d1d}
+#fulboBox .btn:active,#mSetup .btn:active,#fulboBox .mseg button:active,#mSetup .mseg button:active{transform:translateY(4px);box-shadow:none}
+/* Cuadro, cruces y resultados */
+#fulboBox .lgme,#fulboBox .lgm,#fulboBox .lgvs,#fulboBox .rows .row{border:0;border-radius:12px;background:linear-gradient(#22467a,#152d53);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 4px 0 #081730}
+#fulboBox .lgm.cur{background:linear-gradient(#6b5314,#3a2c08);box-shadow:inset 0 0 0 2px #ffc83d,0 4px 0 #7d5304}
+#fulboBox .lgvs{padding:12px}
+/* Celular en horizontal: que entren los botones */
+@media (max-height:520px){
+#mSetup .mbox{max-height:calc(100dvh - 20px);overflow-y:auto;padding-top:8px;padding-bottom:8px}
+#mSetup .mbox h2{font-size:22px;margin:0}
+#mSetup .msub{font-size:11px;line-height:1.25;margin:2px 0}
+#mSetup .mlab{margin:3px 0 2px}
+#mSetup .mseg button{padding-top:5px;padding-bottom:5px}
+#mSetup .wact{position:sticky;bottom:-8px;padding:6px 0 4px;background:#122b52}
+}
+</style>
 </head>
 <body>
 <div id="intro" aria-hidden="true">
@@ -971,7 +1010,7 @@ const KITS=[
  {id:'sanlo',name:'Azul y rojo',price:250,shirt:'#0b2a6e',alt:'#c8102e',pat:'stripes',shorts:'#0b2a6e',socks:'#c8102e',trim:'#ffffff',num:'#ffffff',flag:['#0b2a6e','#c8102e']},
  {id:'velez',name:'Blanca y azul',price:250,shirt:'#ffffff',alt:'#0a3c8f',pat:'vee',shorts:'#ffffff',socks:'#ffffff',trim:'#0a3c8f',num:'#0a3c8f',flag:['#ffffff','#0a3c8f']},
  {id:'estu',name:'Rayas rojas',price:200,shirt:'#d6001c',alt:'#ffffff',pat:'stripes',shorts:'#15171c',socks:'#d6001c',trim:'#ffffff',num:'#ffffff',flag:['#d6001c','#ffffff']},
- {id:'newells',name:"Newell's Old Boys",price:200,shirt:'#d6001c',alt:'#15171c',pat:'halves',shorts:'#15171c',socks:'#15171c',trim:'#ffffff',num:'#ffffff',flag:['#d6001c','#15171c']},
+ {id:'newells',name:'Mitad y mitad',price:200,shirt:'#d6001c',alt:'#15171c',pat:'halves',shorts:'#15171c',socks:'#15171c',trim:'#ffffff',num:'#ffffff',flag:['#d6001c','#15171c']},
  {id:'central',name:'Amarilla y azul',price:200,shirt:'#f6c700',alt:'#0a3c8f',pat:'stripes',shorts:'#0a3c8f',socks:'#f6c700',trim:'#0a3c8f',num:'#0a3c8f',flag:['#f6c700','#0a3c8f']},
  {id:'talleres',name:'Azul y blanca',price:200,shirt:'#0b2a6e',alt:'#ffffff',pat:'stripes',shorts:'#ffffff',socks:'#0b2a6e',trim:'#ffffff',num:'#ffffff',flag:['#0b2a6e','#ffffff']},
  {id:'belgrano',name:'Celeste claro',price:200,shirt:'#6fb7e8',alt:'#ffffff',pat:'plain',shorts:'#ffffff',socks:'#6fb7e8',trim:'#0b2a6e',num:'#ffffff',flag:['#6fb7e8','#ffffff']},
