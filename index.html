@@ -234,7 +234,7 @@ blockquote{margin:0;font-family:var(--display);font-size:clamp(22px,6vw,30px);li
 .lgt{display:grid;justify-items:center;gap:8px;min-width:0}
 .lgt b{font-family:var(--display);font-weight:400;font-size:18px;letter-spacing:.04em;text-transform:uppercase;line-height:1.1}
 .lgvs .vs{font-family:var(--display);font-size:34px;color:var(--sun)}
-#ligaCv{width:100%;height:auto;border-radius:10px;display:block;border:3px solid var(--line)}
+#ligaCv{width:auto;height:auto;max-width:100%;max-height:46vh;max-height:46dvh;align-self:center;margin:0 auto;flex:none;border-radius:10px;display:block;border:3px solid var(--line)}
 .lancode{font-family:var(--display);font-size:64px;letter-spacing:.2em;text-align:center;color:var(--celeste);padding-left:.2em}
 .lanin{width:100%;font-family:var(--display);font-size:34px;letter-spacing:.3em;text-align:center;text-transform:uppercase;background:var(--bg2);color:var(--fg);border:2px solid var(--line);border-radius:8px;padding:8px}
 .fr{gap:14px}.fr h3{margin:0;font-family:var(--display);font-size:18px;letter-spacing:.04em;text-transform:uppercase}
@@ -254,6 +254,7 @@ blockquote{margin:0;font-family:var(--display);font-size:clamp(22px,6vw,30px);li
 .od.on{background:var(--good);box-shadow:0 0 6px var(--good)}
 .frow{flex-wrap:wrap}.frow .acts{display:flex;gap:6px}
 .fvis{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:14px;margin-top:6px}
+#ligaCv~.rows{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;flex:none}
 </style>
 <style>
 html,body{margin:0;min-height:100%;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
@@ -1051,7 +1052,92 @@ const PLAYERS=[
  {n:'Luka Modrić',c:['Dinamo Zagreb','Tottenham','Real Madrid'],s:['Fue capitán de Croacia, subcampeona del mundo en 2018.','Lo eligieron el mejor jugador de ese Mundial.','Ganó el Balón de Oro 2018 y cortó una década de Messi y Cristiano.']},
  {n:'Carlos Tevez',c:['Boca Juniors','Corinthians','West Ham','Manchester United','Manchester City','Juventus'],s:['Surgió en Boca y fue campeón olímpico en Atenas 2004.','Ganó la Premier con el Manchester United y con el Manchester City.','Fue figura en Corinthians, West Ham y Juventus.']},
  {n:'Eric Cantona',c:['Auxerre','Marseille','Leeds United','Manchester United'],s:['Es francés y fue ídolo en Inglaterra.','En 1995 le dio una patada voladora a un hincha.','Ganó cuatro Premier con el Manchester United.']},
- {n:'Johan Cruyff',c:['Ajax','Barcelona','Levante','Feyenoord'],s:['Fue el gran referente del "fútbol total" de Países Bajos.','Ganó tres Balones de Oro.','Su giro en el Mundial 1974 tiene nombre propio.']}
+ {n:'Johan Cruyff',c:['Ajax','Barcelona','Levante','Feyenoord'],s:['Fue el gran referente del "fútbol total" de Países Bajos.','Ganó tres Balones de Oro.','Su giro en el Mundial 1974 tiene nombre propio.']},
+ {n:'Andrés Iniesta',c:['Albacete','Barcelona','Vissel Kobe','Emirates Club'],s:['Hizo el gol de la final del Mundial 2010.','Es un mediocampista español.','Ganó cuatro Champions con Barcelona.','Jugó en Emirates Club, entre otros clubes.']},
+ {n:'Xavi Hernández',c:['Barcelona','Al Sadd'],s:['Fue el cerebro de España campeona en 2010.','Después fue director técnico del Barcelona.','Jugó en Al Sadd, entre otros clubes.']},
+ {n:'Iker Casillas',c:['Real Madrid','Porto'],s:['Fue arquero y capitán de España campeona del mundo.','Debutó muy joven en el Real Madrid.','Jugó en Porto, entre otros clubes.']},
+ {n:'Gianluigi Buffon',c:['Parma','Juventus','Paris Saint-Germain'],s:['Es un arquero italiano.','Fue campeón del mundo en 2006.','Jugó en Paris Saint-Germain, entre otros clubes.']},
+ {n:'Kaká',c:['São Paulo','Milan','Real Madrid','Orlando City'],s:['Es brasileño y fue campeón del mundo en 2002.','Ganó el Balón de Oro 2007.','Jugó en Orlando City, entre otros clubes.']},
+ {n:'Zlatan Ibrahimović',c:['Malmö','Ajax','Juventus','Inter','Barcelona','Milan','Paris Saint-Germain','Manchester United','LA Galaxy'],s:['Es un delantero sueco.','Era famoso por sus goles acrobáticos.','Jugó en LA Galaxy, entre otros clubes.']},
+ {n:'Wayne Rooney',c:['Everton','Manchester United','DC United','Derby County'],s:['Es un delantero inglés.','Debutó en la Premier a los 16 años.','Jugó en Derby County, entre otros clubes.']},
+ {n:'Andrea Pirlo',c:['Brescia','Inter','Milan','Juventus','New York City'],s:['Es un mediocampista italiano.','Fue campeón del mundo en 2006.','Jugó en New York City, entre otros clubes.']},
+ {n:'Antoine Griezmann',c:['Real Sociedad','Atlético de Madrid','Barcelona'],s:['Es un delantero francés.','Fue campeón del mundo en 2018.','Jugó en Barcelona, entre otros clubes.']},
+ {n:'Karim Benzema',c:['Lyon','Real Madrid','Al Ittihad'],s:['Es un delantero francés.','Ganó el Balón de Oro 2022.','Jugó en Al Ittihad, entre otros clubes.']},
+ {n:'Julián Álvarez',c:['River Plate','Manchester City','Atlético de Madrid'],s:['Lo apodan La Araña.','Hizo dos goles en la semifinal del Mundial 2022.','Jugó en Atlético de Madrid, entre otros clubes.']},
+ {n:'Enzo Fernández',c:['River Plate','Defensa y Justicia','Benfica','Chelsea'],s:['Es un mediocampista argentino.','Fue el mejor jugador joven de Qatar 2022.','Jugó en Chelsea, entre otros clubes.']},
+ {n:'Emiliano Martínez',c:['Independiente','Arsenal','Aston Villa'],s:['Es un arquero argentino.','Fue figura en los penales de Qatar 2022.','Jugó en Aston Villa, entre otros clubes.']},
+ {n:'Javier Mascherano',c:['River Plate','Corinthians','West Ham','Liverpool','Barcelona'],s:['Lo apodan El Jefecito.','Ganó dos oros olímpicos.','Jugó en Barcelona, entre otros clubes.']},
+ {n:'Gonzalo Higuaín',c:['River Plate','Real Madrid','Napoli','Juventus','Milan','Chelsea','Inter Miami'],s:['Lo apodan Pipita.','Hizo 36 goles en una Serie A.','Jugó en Inter Miami, entre otros clubes.']},
+ {n:'Mohamed Salah',c:['Basel','Chelsea','Fiorentina','Roma','Liverpool'],s:['Es un delantero egipcio.','Ganó la Champions con Liverpool en 2019.','Jugó en Liverpool, entre otros clubes.']},
+ {n:'Kevin De Bruyne',c:['Genk','Chelsea','Wolfsburg','Manchester City','Napoli'],s:['Es un mediocampista belga.','Brilló como asistidor en la Premier.','Jugó en Napoli, entre otros clubes.']},
+ {n:'Andriy Shevchenko',c:['Dynamo Kyiv','Milan','Chelsea'],s:['Es un delantero ucraniano.','Ganó el Balón de Oro 2004.','Jugó en Chelsea, entre otros clubes.']},
+ {n:'Didier Drogba',c:['Guingamp','Marseille','Chelsea','Galatasaray'],s:['Es un delantero de Costa de Marfil.','Fue héroe de la final de Champions 2012.','Jugó en Galatasaray, entre otros clubes.']},
+ {n:'Hernán Crespo',c:['River Plate','Parma','Lazio','Inter','Chelsea','Milan'],s:['Lo apodan Valdanito.','Ganó la Libertadores 1996 con River.','Jugó en Milan, entre otros clubes.']},
+ {n:'Martín Palermo',c:['Estudiantes','Boca Juniors','Villarreal','Betis','Alavés'],s:['Lo apodan El Titán.','Es el máximo goleador histórico de Boca.']},
+ {n:'Ariel Ortega',c:['River Plate','Valencia','Sampdoria','Parma','Fenerbahçe','Newell\'s Old Boys'],s:['Lo apodan El Burrito.','Es jujeño e ídolo de River.']},
+ {n:'Pablo Aimar',c:['River Plate','Valencia','Zaragoza','Benfica'],s:['Es un enganche cordobés.','Fue ayudante de Scaloni en Qatar 2022.']},
+ {n:'Juan Sebastián Verón',c:['Estudiantes','Sampdoria','Parma','Lazio','Manchester United','Chelsea','Inter','Boca Juniors'],s:['Lo apodan La Brujita.','Fue presidente de Estudiantes.']},
+ {n:'Javier Zanetti',c:['Talleres (RE)','Banfield','Inter'],s:['Es un lateral argentino.','Fue capitán histórico del Inter.']},
+ {n:'Javier Saviola',c:['River Plate','Barcelona','Monaco','Sevilla','Real Madrid','Benfica','Málaga'],s:['Lo apodan El Conejo.','Fue goleador del Mundial juvenil 2001.']},
+ {n:'Enzo Francescoli',c:['Wanderers','River Plate','Marseille','Cagliari','Torino'],s:['Es un uruguayo ídolo de River.','Lo apodan El Príncipe.']},
+ {n:'Mario Kempes',c:['Instituto','Rosario Central','Valencia','River Plate'],s:['Es cordobés.','Fue goleador y campeón del Mundial 1978.']},
+ {n:'Alexis Mac Allister',c:['Argentinos Juniors','Boca Juniors','Brighton','Liverpool'],s:['Es un mediocampista pampeano.','Fue campeón del mundo en 2022.']},
+ {n:'Rodrigo De Paul',c:['Racing','Valencia','Udinese','Atlético de Madrid','Inter Miami'],s:['Lo apodan El Motorcito.','Fue campeón del mundo en 2022.']},
+ {n:'Lautaro Martínez',c:['Racing','Inter'],s:['Lo apodan El Toro.','Es de Bahía Blanca.']},
+ {n:'Paulo Dybala',c:['Instituto','Palermo','Juventus','Roma'],s:['Lo apodan La Joya.','Es cordobés.']},
+ {n:'Luís Figo',c:['Sporting CP','Barcelona','Real Madrid','Inter'],s:['Es portugués.','Su pase del Barcelona al Real Madrid fue muy polémico.']},
+ {n:'Francesco Totti',c:['Roma'],s:['Es italiano.','Jugó toda su carrera en un solo club.']},
+ {n:'Raúl González',c:['Real Madrid','Schalke 04','Al Sadd','New York Cosmos'],s:['Es un delantero español.','Fue capitán histórico del Real Madrid.']},
+ {n:'Alessandro Del Piero',c:['Padova','Juventus','Sydney FC'],s:['Es italiano.','Es ídolo de la Juventus.']},
+ {n:'Samuel Eto\'o',c:['Mallorca','Barcelona','Inter','Chelsea','Everton'],s:['Es un delantero de Camerún.','Ganó tripletes seguidos con dos clubes.']},
+ {n:'Diego Forlán',c:['Independiente','Manchester United','Villarreal','Atlético de Madrid','Inter','Peñarol'],s:['Es uruguayo.','Fue el mejor jugador del Mundial 2010.']},
+ {n:'Edinson Cavani',c:['Danubio','Palermo','Napoli','Paris Saint-Germain','Manchester United','Valencia','Boca Juniors'],s:['Es uruguayo.','Lo apodan El Matador.']},
+ {n:'James Rodríguez',c:['Envigado','Banfield','Porto','Monaco','Real Madrid','Bayern Múnich'],s:['Es colombiano.','Fue goleador del Mundial 2014.']},
+ {n:'Radamel Falcao',c:['River Plate','Porto','Atlético de Madrid','Monaco','Manchester United','Chelsea'],s:['Es colombiano.','Lo apodan El Tigre.']},
+ {n:'Vinícius Júnior',c:['Flamengo','Real Madrid'],s:['Es brasileño.','Hizo el gol de la final de Champions 2022.']},
+ {n:'Jude Bellingham',c:['Birmingham City','Borussia Dortmund','Real Madrid'],s:['Es inglés.','Es un mediocampista nacido en 2003.']},
+ {n:'Roberto Carlos',c:['Palmeiras','Inter','Real Madrid','Fenerbahçe','Corinthians'],s:['Es un lateral brasileño.','Su tiro libre a Francia en 1997 es famoso.']},
+ {n:'Paul Pogba',c:['Manchester United','Juventus','Monaco'],s:['Es un mediocampista francés.','Campeón del mundo 2018.']},
+ {n:'N\'Golo Kanté',c:['Caen','Leicester','Chelsea','Al Ittihad'],s:['Es un volante francés.','Ganó la Premier con dos clubes distintos.']},
+ {n:'Sergio Ramos',c:['Sevilla','Real Madrid','Paris Saint-Germain','Monterrey'],s:['Es un defensor español.','Hizo un gol agónico en la final de Champions 2014.']},
+ {n:'Gerard Piqué',c:['Manchester United','Zaragoza','Barcelona'],s:['Es un defensor español.','Campeón del mundo 2010.']},
+ {n:'Cesc Fàbregas',c:['Arsenal','Barcelona','Chelsea','Monaco','Como'],s:['Es un mediocampista español.','Dio el pase del gol en la final de 2010.']},
+ {n:'Fernando Torres',c:['Atlético de Madrid','Liverpool','Chelsea','Milan','Sagan Tosu'],s:['Lo apodan El Niño.','Hizo el gol de la final de la Euro 2008.']},
+ {n:'David Villa',c:['Sporting de Gijón','Zaragoza','Valencia','Barcelona','Atlético de Madrid'],s:['Es un delantero español.','Lo apodan El Guaje.']},
+ {n:'Arjen Robben',c:['Groningen','PSV','Chelsea','Real Madrid','Bayern Múnich'],s:['Es neerlandés.','Hizo el gol de la final de Champions 2013.']},
+ {n:'Franck Ribéry',c:['Metz','Galatasaray','Marseille','Bayern Múnich','Fiorentina'],s:['Es un extremo francés.','Brilló junto a Robben.']},
+ {n:'Arturo Vidal',c:['Colo-Colo','Bayer Leverkusen','Juventus','Bayern Múnich','Barcelona','Inter'],s:['Es chileno.','Lo apodan El Rey.']},
+ {n:'Alexis Sánchez',c:['Cobreloa','Colo-Colo','River Plate','Udinese','Barcelona','Arsenal','Inter'],s:['Es chileno.','Lo apodan El Niño Maravilla.']},
+ {n:'Claudio Caniggia',c:['River Plate','Verona','Atalanta','Roma','Benfica','Boca Juniors'],s:['Lo apodan El Hijo del Viento.','Le hizo un gol a Brasil en 1990.']},
+ {n:'Claudio López',c:['Racing','Valencia','Lazio','América'],s:['Lo apodan El Piojo.','Es un delantero cordobés.']},
+ {n:'Esteban Cambiasso',c:['Real Madrid','Independiente','River Plate','Inter','Leicester'],s:['Lo apodan El Cuchu.','Ganó el triplete 2010.']},
+ {n:'Walter Samuel',c:['Newell\'s Old Boys','Boca Juniors','Roma','Real Madrid','Inter'],s:['Es un defensor argentino.','Lo apodaban El Muro.']},
+ {n:'Roberto Ayala',c:['Ferro','River Plate','Napoli','Milan','Valencia','Zaragoza'],s:['Es un defensor argentino.','Lo apodan El Ratón.']},
+ {n:'Diego Milito',c:['Racing','Genoa','Zaragoza','Inter'],s:['Lo apodan El Príncipe.','Hizo dos goles en la final de Champions 2010.']},
+ {n:'Ezequiel Lavezzi',c:['Estudiantes (BA)','San Lorenzo','Napoli','Paris Saint-Germain'],s:['Lo apodan El Pocho.','Jugó la final del Mundial 2014.']},
+ {n:'Nicolás Otamendi',c:['Vélez','Porto','Valencia','Manchester City','Benfica'],s:['Es un defensor argentino.','Campeón del mundo 2022.']},
+ {n:'Cristian Romero',c:['Belgrano','Genoa','Atalanta','Tottenham'],s:['Lo apodan Cuti.','Es cordobés.']},
+ {n:'Leandro Paredes',c:['Boca Juniors','Roma','Zenit','Paris Saint-Germain','Juventus'],s:['Es un volante argentino.','Campeón del mundo 2022.']},
+ {n:'Nahuel Molina',c:['Boca Juniors','Rosario Central','Udinese','Atlético de Madrid'],s:['Es un lateral argentino.','Hizo un gol a Países Bajos en 2022.']},
+ {n:'Germán Burgos',c:['Ferro','River Plate','Mallorca','Atlético de Madrid'],s:['Lo apodan El Mono.','Fue arquero y ayudante de Simeone.']},
+ {n:'Sergio Goycochea',c:['River Plate','Millonarios','Racing','Vélez'],s:['Es un arquero argentino.','Héroe de los penales en Italia 90.']},
+ {n:'José Luis Chilavert',c:['San Lorenzo','Zaragoza','Vélez','Strasbourg','Peñarol'],s:['Es un arquero paraguayo.','Hacía goles de tiro libre.']},
+ {n:'René Higuita',c:['Millonarios','Atlético Nacional','Real Valladolid'],s:['Es un arquero colombiano.','Inventó el escorpión.']},
+ {n:'Carlos Valderrama',c:['Unión Magdalena','Montpellier','Real Valladolid','Tampa Bay'],s:['Es colombiano.','Es famoso por su melena rubia.']},
+ {n:'Hugo Sánchez',c:['Pumas','Atlético de Madrid','Real Madrid','América'],s:['Es un delantero mexicano.','Festejaba con volteretas.']},
+ {n:'Romário',c:['Vasco da Gama','PSV','Barcelona','Flamengo','Valencia'],s:['Es brasileño.','Figura del Mundial 1994.']},
+ {n:'Rivaldo',c:['Palmeiras','Deportivo La Coruña','Barcelona','Milan'],s:['Es brasileño.','Ganó el Balón de Oro 1999.']},
+ {n:'Cafu',c:['São Paulo','Zaragoza','Palmeiras','Roma','Milan'],s:['Es un lateral brasileño.','Levantó la Copa en 2002.']},
+ {n:'Marco van Basten',c:['Ajax','Milan'],s:['Es neerlandés.','Hizo una volea histórica en la Euro 88.']},
+ {n:'George Weah',c:['Monaco','Paris Saint-Germain','Milan','Chelsea'],s:['Es de Liberia.','Fue presidente de su país.']},
+ {n:'Ruud Gullit',c:['Feyenoord','PSV','Milan','Sampdoria','Chelsea'],s:['Es neerlandés.','Ganó el Balón de Oro 1987.']},
+ {n:'Michael Owen',c:['Liverpool','Real Madrid','Newcastle','Manchester United','Stoke City'],s:['Es inglés.','Ganó el Balón de Oro 2001.']},
+ {n:'Harry Kane',c:['Leyton Orient','Millwall','Tottenham','Bayern Múnich'],s:['Es un delantero inglés.','Goleador del Mundial 2018.']},
+ {n:'Son Heung-min',c:['Hamburgo','Bayer Leverkusen','Tottenham'],s:['Es surcoreano.','Ganó el premio Puskás.']},
+ {n:'Virgil van Dijk',c:['Groningen','Celtic','Southampton','Liverpool'],s:['Es neerlandés.','Es un defensor central.']},
+ {n:'Thibaut Courtois',c:['Genk','Atlético de Madrid','Chelsea','Real Madrid'],s:['Es un arquero belga.','Figura de la final de Champions 2022.']},
+ {n:'Keylor Navas',c:['Saprissa','Levante','Real Madrid','Paris Saint-Germain'],s:['Es un arquero costarricense.','Ganó tres Champions seguidas.']},
+ {n:'Ángel Correa',c:['San Lorenzo','Atlético de Madrid','Tigres'],s:['Es un delantero rosarino.','Fue campeón del mundo en Qatar 2022.']}
 ];
 const QUOTES=[
  {q:'La pelota no se mancha.',a:'Diego Maradona',h:['Nació en Lanús, Argentina.','Lo dijo en su despedida en La Bombonera, en 2001.'],x:'Lo dijo Maradona en su despedida, en 2001.'},
@@ -1060,10 +1146,43 @@ const QUOTES=[
  {q:'Partido a partido.',a:'Diego Simeone',h:['Es argentino y hoy dirige en España.','Fue jugador de Inter, Lazio y Atlético de Madrid.'],x:'La frase insignia del Cholo Simeone.'},
  {q:'Cuando las gaviotas siguen al barco es porque creen que les arrojarán sardinas.',a:'Eric Cantona',h:['La dijo en una conferencia de prensa, en 1995.','Era francés y jugaba en el Manchester United.'],x:'Cantona, en su conferencia de 1995.'},
  {q:'El fútbol es un juego simple: veintidós hombres corren detrás de una pelota y al final siempre ganan los alemanes.',a:'Gary Lineker',h:['Es inglés y fue goleador de un Mundial.','La dijo después de perder una semifinal con Alemania en 1990.'],x:'Lineker, tras la semifinal de Italia 90.'},
- {q:'Jugar al fútbol es muy simple, pero jugar un fútbol simple es lo más difícil que hay.',a:'Johan Cruyff',h:['Era holandés y creó una filosofía de juego.','Brilló en Ajax y en Barcelona.'],x:'Una de las frases clásicas de Cruyff.'}
+ {q:'Jugar al fútbol es muy simple, pero jugar un fútbol simple es lo más difícil que hay.',a:'Johan Cruyff',h:['Era holandés y creó una filosofía de juego.','Brilló en Ajax y en Barcelona.'],x:'Una de las frases clásicas de Cruyff.'},
+ {q:'Ningún jugador es tan bueno como todos juntos.',a:'Alfredo Di Stéfano',h:['Brilló en el Real Madrid.','Lo apodaban La Saeta Rubia.'],x:'La frase es de Alfredo Di Stéfano.'},
+ {q:'El fútbol es fútbol.',a:'Vujadin Boškov',h:['Fue un entrenador serbio.','Dirigió a la Sampdoria campeona.'],x:'La frase es de Vujadin Boškov.'},
+ {q:'Penal es cuando el árbitro lo pita.',a:'Vujadin Boškov',h:['Fue un entrenador serbio.','Dirigió en Italia y España.'],x:'La frase es de Vujadin Boškov.'},
+ {q:'Con diez se juega mejor que con once.',a:'Helenio Herrera',h:['Fue un entrenador de los años 60.','Hizo grande al Inter.'],x:'La frase es de Helenio Herrera.'},
+ {q:'La pelota es redonda y el partido dura noventa minutos.',a:'Sepp Herberger',h:['Fue un entrenador alemán.','Ganó el Mundial 1954.'],x:'La frase es de Sepp Herberger.'},
+ {q:'Nunca vi a una bolsa de dinero meter un gol.',a:'Johan Cruyff',h:['Era neerlandés.','Dirigió al Dream Team del Barcelona.'],x:'La frase es de Johan Cruyff.'},
+ {q:'Solo hay una pelota, así que tienes que tenerla.',a:'Johan Cruyff',h:['Era neerlandés.','Brilló en el Ajax.'],x:'La frase es de Johan Cruyff.'},
+ {q:'Algunos creen que el fútbol es cuestión de vida o muerte; es mucho más que eso.',a:'Bill Shankly',h:['Era escocés.','Es leyenda del Liverpool.'],x:'La frase es de Bill Shankly.'},
+ {q:'El fútbol es lo más importante de las cosas menos importantes.',a:'Arrigo Sacchi',h:['Es un entrenador italiano.','Brilló con el Milan a fines de los 80.'],x:'La frase es de Arrigo Sacchi.'},
+ {q:'Soy el especial.',a:'José Mourinho',h:['Es portugués.','Lo dijo al llegar al Chelsea.'],x:'La frase es de José Mourinho.'},
+ {q:'¿Por qué? ¿Por qué?',a:'José Mourinho',h:['Es un entrenador portugués.','Lo dijo dirigiendo al Real Madrid.'],x:'La frase es de José Mourinho.'},
+ {q:'Soy el normal.',a:'Jürgen Klopp',h:['Es alemán.','Lo dijo al llegar al Liverpool.'],x:'La frase es de Jürgen Klopp.'},
+ {q:'Fútbol, maldito infierno.',a:'Alex Ferguson',h:['Es escocés.','La dijo tras la final de 1999.'],x:'La frase es de Alex Ferguson.'},
+ {q:'No digas gato hasta que lo tengas en la bolsa.',a:'Giovanni Trapattoni',h:['Es un entrenador italiano.','Dirigió a Italia en 2002.'],x:'La frase es de Giovanni Trapattoni.'},
+ {q:'Se le escapó la tortuga.',a:'Diego Maradona',h:['Es argentino.','Fue campeón del mundo en 1986.'],x:'La frase es de Diego Maradona.'},
+ {q:'Me cortaron las piernas.',a:'Diego Maradona',h:['Es argentino.','La dijo en el Mundial 1994.'],x:'La frase es de Diego Maradona.'},
+ {q:'Mirá que te como, hermano.',a:'Emiliano Martínez',h:['Es un arquero.','La dijo en la Copa América 2021.'],x:'La frase es de Emiliano Martínez.'},
+ {q:'Hoy te convertís en héroe.',a:'Javier Mascherano',h:['Se la dijo a Sergio Romero.','Fue en el Mundial 2014.'],x:'La frase es de Javier Mascherano.'},
+ {q:'Mañana va a salir el sol.',a:'Lionel Scaloni',h:['Es un entrenador argentino.','La dijo en tiempos del Mundial 2022.'],x:'La frase es de Lionel Scaloni.'},
+ {q:'El esfuerzo no se negocia.',a:'Diego Simeone',h:['Es argentino.','Dirige al Atlético de Madrid.'],x:'La frase es de Diego Simeone.'},
+ {q:'Porque soy rico, guapo y un gran jugador.',a:'Cristiano Ronaldo',h:['Es portugués.','Explicaba por qué lo silbaban.'],x:'La frase es de Cristiano Ronaldo.'},
+ {q:'Vine como un rey, me voy como una leyenda.',a:'Zlatan Ibrahimović',h:['Es sueco.','La dijo al irse del PSG.'],x:'La frase es de Zlatan Ibrahimović.'},
+ {q:'Siempre positivo, nunca negativo.',a:'Louis van Gaal',h:['Es neerlandés.','Dirigió al Barcelona.'],x:'La frase es de Louis van Gaal.'},
+ {q:'Roma no se construyó en un día, pero yo no estaba a cargo.',a:'Brian Clough',h:['Fue un entrenador inglés.','Ganó dos Copas de Europa con Nottingham Forest.'],x:'La frase es de Brian Clough.'},
+ {q:'Todo lo que sé sobre la moral se lo debo al fútbol.',a:'Albert Camus',h:['Fue arquero de joven.','Ganó el Nobel de Literatura.'],x:'La frase es de Albert Camus.'},
+ {q:'No siempre gana el más fuerte: el que gana es el más fuerte.',a:'Franz Beckenbauer',h:['Es alemán.','Lo apodaban El Káiser.'],x:'La frase es de Franz Beckenbauer.'},
+ {q:'El éxito es una excepción.',a:'Marcelo Bielsa',h:['Es un entrenador argentino.','Lo apodan El Loco.'],x:'La frase es de Marcelo Bielsa.'},
+ {q:'Nací para jugar al fútbol, como Beethoven para la música.',a:'Pelé',h:['Es brasileño.','Ganó tres Mundiales.'],x:'La frase es de Pelé.'},
+ {q:'Siuuu.',a:'Cristiano Ronaldo',h:['Es un grito de festejo.','Su autor es portugués.'],x:'La frase es de Cristiano Ronaldo.'},
+ {q:'Pelé debutó con un pibe.',a:'Diego Maradona',h:['Es argentino.','Es una burla sobre un colega brasileño.'],x:'La frase es de Diego Maradona.'},
+ {q:'Yo me equivoqué y pagué.',a:'Diego Maradona',h:['Es argentino.','La dijo en su despedida, en 2001.'],x:'La frase es de Diego Maradona.'},
+ {q:'Si sos primero, sos primero; si sos segundo, no sos nada.',a:'Bill Shankly',h:['Era escocés.','Es leyenda del Liverpool.'],x:'La frase es de Bill Shankly.'},
+ {q:'Salgan y disfruten.',a:'Johan Cruyff',h:['Era neerlandés.','La dijo antes de la final de Champions 1992.'],x:'La frase es de Johan Cruyff.'}
 ];
-const EXTRA_NAMES=['Gary Lineker','Diego Simeone','Michel Platini','Mario Kempes','Franz Beckenbauer','Roberto Baggio','Paolo Maldini','Lothar Matthäus'];
-const NAME_POOL=PLAYERS.map(p=>p.n).concat(EXTRA_NAMES);
+const EXTRA_NAMES=['Alfredo Di Stéfano','Vujadin Boškov','Helenio Herrera','Sepp Herberger','Bill Shankly','Arrigo Sacchi','José Mourinho','Jürgen Klopp','Alex Ferguson','Giovanni Trapattoni','Lionel Scaloni','Louis van Gaal','Brian Clough','Albert Camus','Marcelo Bielsa','Gary Lineker','Diego Simeone','Michel Platini','Mario Kempes','Franz Beckenbauer','Roberto Baggio','Paolo Maldini','Lothar Matthäus'];
+const NAME_POOL=[...new Set(PLAYERS.map(p=>p.n).concat(EXTRA_NAMES))];
 
 /* ---------- estado guardado ---------- */
 const KEY='potrero-pro-v1';
@@ -2153,7 +2272,7 @@ function drawStadium(c,st,g,time,cheer){
     o=document.createElement('canvas');o.width=W*RS;o.height=H*RS;const x=o.getContext('2d');x.scale(RS,RS);paintStadium(x,st,g,fl);BGC[key]=o;
     o.net=document.createElement('canvas');o.net.width=W*RS;o.net.height=H*RS;const xn=o.net.getContext('2d');xn.scale(RS,RS);netBack(xn,g,st);
   }
-  if(c===cx){
+  if(c===cx||c.wide){
     if(!o.ext){
       const e=document.createElement('canvas');e.width=VW*RSG;e.height=VH*RSG;const x=e.getContext('2d');x.scale(RSG,RSG);x.translate(VX0,-VY0);
       const DY=214,s1=DY*RS,s2=(H-DY)*RS;
@@ -2761,12 +2880,21 @@ document.addEventListener('keydown',e=>{
 /* ---------- trivia ---------- */
 let T=null;
 const TLABEL={clubs:'¿Quién pasó por estos clubes?',stats:'¿De quién se trata?',quotes:'¿Quién lo dijo?'};
+/* preguntas sin repetir: primero salen las que nunca viste y después las que hace más tiempo no salen */
+function frescas(mode,pool,key){
+  let v={};try{v=JSON.parse(localStorage.getItem('trivVistas'))||{}}catch(e){}
+  const h=v[mode]||[];
+  const sel=shuffle(pool).sort((a,b)=>h.indexOf(key(a))-h.indexOf(key(b))).slice(0,6),ks=sel.map(key);
+  v[mode]=h.filter(k=>!ks.includes(k)).concat(ks);
+  try{localStorage.setItem('trivVistas',JSON.stringify(v))}catch(e){}
+  return shuffle(sel);
+}
 function triviaQs(mode){
   let qs;
-  if(mode==='quotes')qs=shuffle(QUOTES).slice(0,6).map(q=>({a:q.a,q}));
+  if(mode==='quotes')qs=frescas(mode,QUOTES,q=>q.q).map(q=>({a:q.a,q}));
   else{
     const pool=PLAYERS.filter(p=>mode==='stats'||p.c.length>=3);
-    qs=shuffle(pool).slice(0,6).map(p=>({a:p.n,p,order:shuffle(p.c.map((_,i)=>i))}));
+    qs=frescas(mode,pool,p=>p.n).map(p=>({a:p.n,p,order:shuffle(p.c.map((_,i)=>i))}));
   }
   qs.forEach(q=>{q.opts=shuffle([q.a].concat(shuffle(NAME_POOL.filter(n=>n!==q.a)).slice(0,3)));q.hints=0;q.res=null});
   return qs;
@@ -2778,7 +2906,7 @@ function startTrivia(mode,pre){
 }
 const myTurn=()=>!T.on||(T.i%2===0)===NET.host;
 function revealCount(q,mode){return mode==='clubs'?Math.min(2+q.hints,q.p.c.length):mode==='stats'?Math.min(1+q.hints,3):q.hints}
-function maxHints(q,mode){return mode==='clubs'?q.p.c.length-2:mode==='stats'?2:2}
+function maxHints(q,mode){return mode==='clubs'?q.p.c.length-2:mode==='stats'?q.p.s.length-1:2}
 function renderQ(){
   const q=T.qs[T.i];T.locked=false;
   $('#tScore').textContent=T.score;$('#tCoins').textContent=T.coins;
@@ -3301,7 +3429,8 @@ function sadWalkB(ph,t){
 }
 function ligaScene(win){
   const cvs=$('#ligaCv');if(!cvs)return;
-  cvs.width=W*RS;cvs.height=H*RS;const c=cvs.getContext('2d');c.scale(RS,RS);
+  /* escena horizontal: mismo encuadre que la cancha del partido */
+  cvs.width=VW*RSG;cvs.height=VH*RSG;const c=cvs.getContext('2d');c.scale(RSG,RSG);c.translate(VX0,-VY0);c.wide=true;
   const st=byId('stadium',S.eq.stadium),kit=myKit(),fl=flagOf(S.eq.kit),parts=[];
   const fans=win?Array.from({length:12},(_,i)=>({d:.06+i*.03+hash(i,5)*.025,x:(hash(i,1)-.5)*200,ph:hash(i,2)*6,sp:10+hash(i,3)*3,
     kit:{shirt:i%4===3?'#ffffff':fl[i%2],alt:fl[(i+1)%2],pat:i%3===0?'stripes':'plain',shorts:['#1c2b4d','#2a2a30','#3a2a1c'][i%3],socks:'#ffffff',trim:fl[1],num:'#ffffff',skin:SKINS[i%4],hair:HAIRS[i%5],hs:['clasico','largo','cubana','pelado'][i%4],nm:'',digits:''}})):[];
@@ -3312,9 +3441,9 @@ function ligaScene(win){
   function frame(now){
     if(!document.body.contains(cvs)){ligaRaf=0;return}
     const dt=Math.min(.05,(now-lastT)/1000);lastT=now;const time=(now-t0)/1000;
-    c.clearRect(0,0,W,H);
+    c.clearRect(-VX0,VY0,VW,VH);
     drawStadium(c,st,GOALS.pen,time,win?1:0);
-    if(!win){c.fillStyle='rgba(8,14,30,.42)';c.fillRect(0,0,W,H)}
+    if(!win){c.fillStyle='rgba(8,14,30,.42)';c.fillRect(-VX0,VY0,VW,VH)}
     const u=(time%T)/T,al=clamp(Math.min(u/.07,(1-u)/.1),0,1);
     c.save();c.globalAlpha=al;
     const list=[];
@@ -3333,7 +3462,7 @@ function ligaScene(win){
     list.sort((a,b)=>a.y-b.y).forEach(e=>e.f());
     c.restore();
     if(win){fe-=dt;if(fe<=0){fest(parts,S.eq.fest);fe=1.5}stepParts(parts,dt);drawParts(c,parts)}
-    else{c.strokeStyle='rgba(190,210,255,.35)';c.lineWidth=1;c.beginPath();for(let i=0;i<46;i++){const x=(hash(i,7)*W+time*20)%W,y=(hash(i,8)*H+time*330)%H;c.moveTo(x,y);c.lineTo(x-3,y+11)}c.stroke()}
+    else{c.strokeStyle='rgba(190,210,255,.35)';c.lineWidth=1;c.beginPath();for(let i=0;i<90;i++){const x=(hash(i,7)*VW+time*20)%VW-VX0,y=(hash(i,8)*VH+time*330)%VH+VY0;c.moveTo(x,y);c.lineTo(x-3,y+11)}c.stroke()}
     ligaRaf=requestAnimationFrame(frame);
   }
   cancelAnimationFrame(ligaRaf);ligaRaf=requestAnimationFrame(frame);
